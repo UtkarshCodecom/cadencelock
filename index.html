@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CadenceLock</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%23007aff' d='M0 2h1v2H0zM1.5 0h1v4h-1zM3 1h1v3H3z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>CadenceLock</h1>
+    <p>Unlock with your typing rhythm, not just the passphrase.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 id="mode-title">Enroll</h2>
+      <form id="setup">
+        <label for="phrase">Choose a passphrase (4 to 40 characters)</label>
+        <input type="text" id="phrase" maxlength="40" autocomplete="off" spellcheck="false" value="script wars 2026">
+        <button type="submit">Start enrollment</button>
+      </form>
+
+      <form id="attempt" hidden>
+        <p class="hint" id="prompt"></p>
+        <label for="typing">Type it here, then press Enter</label>
+        <input type="text" id="typing" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="row">
+          <button type="submit" id="submit">Submit</button>
+          <button type="button" id="reset">New passphrase</button>
+        </div>
+      </form>
+      <output id="result" aria-live="polite"></output>
+    </section>
+
+    <section class="panel">
+      <h2>Cadence</h2>
+      <p class="hint">Grey is your saved rhythm. Green is within tolerance, red is outside it.</p>
+      <div id="bars" role="img" aria-label="Saved and typed gaps between keys"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Settings</h2>
+      <label for="tolerance">Tolerance: <strong id="tolerance-label"></strong></label>
+      <input type="range" id="tolerance" min="10" max="60" value="30">
+      <div class="row" role="group" aria-label="Scoring mode">
+        <button type="button" data-mode="strict">Strict milliseconds</button>
+        <button type="button" data-mode="relative">Relative rhythm</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Last 5 attempts</h2>
+      <ol id="history"></ol>
+    </section>
+  </main>
+</body>
+</html>
