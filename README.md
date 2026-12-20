@@ -22,5 +22,3 @@ Each saved gap is the average of your 3 repetitions. For every gap, `closeness()
 **2. Saved gap 200 ms, typed 300 ms: what score?**
 In strict mode `closeness(200, 300)` is `1 - 100/200 = 0.5`, so that gap scores 50%. The final score is the average over all gaps. The tolerance slider does not change the score. It changes the pass mark (`passMark()` is `100 - tolerance`) and which bars turn red. At 30% tolerance you need 70%; at 50% you need 50%.
 
-## AI use
-The code and this README were written with Claude (an AI assistant).
